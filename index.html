@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8eeeb" />
+    <meta name="description" content="A small New Year surprise, made with love by Rifad." />
+    <meta property="og:title" content="A New Year Surprise — Rifad" />
+    <meta property="og:description" content="I made something small for you. Open with sound on ♥" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="photos/IMG_1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>A New Year Surprise — Rifad</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%239e4e68'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='34' fill='%23fff8ef'%3E%E2%99%A5%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-scene="intro">
+    <main id="experience" aria-live="polite">
+      <div class="grain" aria-hidden="true"></div>
+
+      <section class="scene intro-scene is-active" id="intro" aria-labelledby="intro-title">
+        <div class="intro-bloom bloom-one" aria-hidden="true"></div>
+        <div class="intro-bloom bloom-two" aria-hidden="true"></div>
+        <div class="hearts-field" aria-hidden="true">
+          <span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>✦</span><span>♥</span><span>✦</span>
+        </div>
+        <div class="intro-card">
+          <p class="eyebrow">A little New Year surprise</p>
+          <h1 id="intro-title">Ready?</h1>
+          <p class="intro-copy">I made something small for you.</p>
+          <div class="choice-area" aria-label="Choose an answer">
+            <button class="button button-primary yes-button" id="yes-button" type="button">
+              Yesss <span aria-hidden="true">♥</span>
+            </button>
+            <div class="no-stage" id="no-stage">
+              <button class="button button-quiet no-button" id="no-button" type="button">No</button>
+            </div>
+          </div>
+          <p class="music-hint" id="music-hint" aria-hidden="true">Tap anywhere to play Snowman ♪</p>
+        </div>
+        <p class="made-by">Made with love by Rifad</p>
+      </section>
+
+      <section class="scene night-scene" id="fireworks" aria-label="A New Year firework">
+        <div class="night-haze haze-one" aria-hidden="true"></div>
+        <div class="night-haze haze-two" aria-hidden="true"></div>
+        <div class="star-field" aria-hidden="true"></div>
+        <canvas class="fireworks-canvas" id="fireworks-canvas" aria-hidden="true"></canvas>
+        <div class="distant-fireworks" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="rocket-wrap" aria-hidden="true">
+          <div class="rocket">
+            <svg class="rocket-svg" viewBox="0 0 44 136" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="cone-grad" x1="10" y1="18" x2="34" y2="18" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5c0e22" />
+                  <stop offset="32%" stop-color="#c62b4d" />
+                  <stop offset="52%" stop-color="#f57c96" />
+                  <stop offset="78%" stop-color="#9e1b39" />
+                  <stop offset="100%" stop-color="#4a0919" />
+                </linearGradient>
+                <linearGradient id="body-grad" x1="14" y1="54" x2="30" y2="54" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#b59b84" />
+                  <stop offset="28%" stop-color="#f6eadc" />
+                  <stop offset="50%" stop-color="#fffcf7" />
+                  <stop offset="76%" stop-color="#dec7b0" />
+                  <stop offset="100%" stop-color="#967c66" />
+                </linearGradient>
+                <linearGradient id="gold-grad" x1="13" y1="0" x2="31" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8a6532" />
+                  <stop offset="35%" stop-color="#f3d28a" />
+                  <stop offset="55%" stop-color="#fff1c4" />
+                  <stop offset="100%" stop-color="#7a5626" />
+                </linearGradient>
+                <linearGradient id="stick-grad" x1="25" y1="80" x2="28" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#5c3c24" />
+                  <stop offset="45%" stop-color="#bd8f64" />
+                  <stop offset="100%" stop-color="#472d19" />
+                </linearGradient>
+              </defs>
+              <!-- Stabilizer stick -->
+              <rect x="25.2" y="74" width="2.6" height="60" rx="1.3" fill="url(#stick-grad)" />
+              <!-- Nozzle choke -->
+              <path d="M16.5 76 L27.5 76 L25.5 84 L18.5 84 Z" fill="#3a252e" />
+              <ellipse cx="22" cy="84" rx="3.5" ry="1.1" fill="#1e1218" />
+              <!-- Cylindrical body -->
+              <rect x="14" y="34" width="16" height="43" rx="1.5" fill="url(#body-grad)" />
+              <!-- Festive crimson & gold bands -->
+              <path d="M14 45 L30 41 L30 46 L14 50 Z" fill="url(#cone-grad)" opacity="0.92" />
+              <path d="M14 54 L30 50 L30 52.5 L14 56.5 Z" fill="url(#gold-grad)" />
+              <path d="M14 64 L30 60 L30 64.5 L14 68.5 Z" fill="url(#cone-grad)" opacity="0.9" />
+              <!-- Gold collar -->
+              <rect x="13.2" y="32.5" width="17.6" height="3.2" rx="1.6" fill="url(#gold-grad)" />
+              <rect x="13.6" y="74.5" width="16.8" height="2.6" rx="1.3" fill="url(#gold-grad)" />
+              <!-- Conical nose -->
+              <path d="M22 3 C22 3 32.5 23 34 33.5 L10 33.5 C11.5 23 22 3 22 3 Z" fill="url(#cone-grad)" />
+              <!-- Specular highlight on nose -->
+              <path d="M21.8 6 C20.4 14 17.8 24 17.2 32.5" stroke="#ffd2dc" stroke-width="1.2" stroke-linecap="round" opacity="0.55" />
+            </svg>
+            <span class="rocket-glow"></span>
+            <span class="rocket-flame"></span>
+          </div>
+        </div>
+        <div class="firework" id="main-firework" aria-hidden="true"></div>
+        <p class="launch-note">Look up, my love</p>
+      </section>
+
+      <section class="scene newyear-scene" id="new-year" aria-labelledby="newyear-title">
+        <div class="star-field soft-stars" aria-hidden="true"></div>
+        <canvas class="snow-canvas" id="snow-canvas" aria-hidden="true"></canvas>
+        <div class="title-sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>·</span><span>✦</span><span>·</span></div>
+        <div class="newyear-content">
+          <p class="eyebrow light">For my favorite person</p>
+          <h2 id="newyear-title">Happy<br />New Year</h2>
+          <p class="newyear-subtitle">Here’s to another beautiful chapter together. <span aria-hidden="true">♥</span></p>
+          <button class="button button-night" id="letter-button" type="button">
+            Continue <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="scene letter-scene" id="letter" aria-label="A love letter from Rifad">
+        <div class="floral floral-left" aria-hidden="true">✿</div>
+        <div class="floral floral-right" aria-hidden="true">❀</div>
+        <div class="letter-scroll">
+          <article class="letter-paper">
+            <div class="paper-corner corner-one" aria-hidden="true">✦</div>
+            <div class="paper-corner corner-two" aria-hidden="true">♥</div>
+            <p class="letter-date">New Year, with all my heart</p>
+            <h2>To my love, <span aria-hidden="true">♥</span></h2>
+            <div class="letter-body">
+              <p>
+                You made ordinary days feel softer, brighter, and worth remembering. Somehow, just knowing you were there
+                made this year feel like home.
+              </p>
+              <p>
+                I keep thinking about the little moments — the laughs that made my cheeks hurt, the quiet conversations,
+                and every time you turned a normal day into one I wanted to keep forever.
+              </p>
+              <p>
+                Thank you for the happiness you bring so naturally, for being you, and for letting me be part of your
+                world. I notice more than I always know how to say, and I appreciate you more than these words can hold.
+              </p>
+              <p>
+                In the year ahead, I hope life is gentle with you. I hope you get every beautiful thing your heart is
+                wishing for — and I hope I get to make many more memories beside you.
+              </p>
+              <p class="letter-closing">With all my love,</p>
+              <p class="signature">Rifad <span aria-hidden="true">♥</span></p>
+            </div>
+            <button class="memory-link" id="memory-button" type="button">
+              Turn the page <span aria-hidden="true">→</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene memory-scene" id="memories" aria-label="Our little memory album">
+        <div class="memory-scroll" id="memory-scroll">
+          <header class="album-intro">
+            <p class="eyebrow">A few pages I want to keep</p>
+            <h2>Our little<br /><em>memory album</em></h2>
+            <p>Every picture has a feeling behind it.</p>
+            <p class="scroll-cue" aria-hidden="true">Scroll to explore <span>↓</span></p>
+          </header>
+
+          <div class="memory-rail">
+            <article class="memory-entry entry-one">
+              <p class="memory-caption">Little moments.</p>
+              <figure
+                class="polaroid polaroid-pink photo-slot has-photo"
+                tabindex="0"
+                role="button"
+                aria-label="Open photo: Little moments — the kind I replay"
+              >
+                <div class="photo-art art-one"></div>
+                <img src="photos/IMG_1.jpg" alt="A favorite little moment" decoding="async" />
+                <figcaption>the kind I replay</figcaption>
+              </figure>
+            </article>
+            <article class="memory-entry entry-two">
+              <p class="memory-caption">The silly ones.</p>
+              <figure
+                class="polaroid polaroid-cream photo-slot has-photo"
+                tabindex="0"
+                role="button"
+                aria-label="Open photo: The silly ones — us, being us"
+              >
+                <div class="photo-art art-two"></div>
+                <img src="photos/IMG_2.jpg" alt="A happy memory together" decoding="async" />
+                <figcaption>us, being us</figcaption>
+              </figure>
+            </article>
+            <article class="memory-entry entry-three">
+              <p class="memory-caption">The beautiful ones.</p>
+              <figure
+                class="polaroid polaroid-rose photo-slot has-photo"
+                tabindex="0"
+                role="button"
+                aria-label="Open photo: The beautiful ones — saved in my heart"
+              >
+                <div class="photo-art art-three"></div>
+                <img src="photos/IMG_3.jpg" alt="A beautiful memory" decoding="async" />
+                <figcaption>saved in my heart</figcaption>
+              </figure>
+            </article>
+            <article class="memory-entry entry-four">
+              <p class="memory-caption">The moments I wish I could replay.</p>
+              <figure
+                class="polaroid polaroid-gold photo-slot has-photo"
+                tabindex="0"
+                role="button"
+                aria-label="Open photo: The moments I wish I could replay — one more time, please"
+              >
+                <div class="photo-art art-four"></div>
+                <img src="photos/IMG_4.jpg" alt="A memory worth replaying" decoding="async" />
+                <figcaption>one more time, please</figcaption>
+              </figure>
+            </article>
+            <article class="memory-entry entry-five">
+              <p class="memory-caption">Thank you, aunty 😭</p>
+              <figure
+                class="polaroid polaroid-plum photo-slot has-photo"
+                tabindex="0"
+                role="button"
+                aria-label="Open photo: Thank you, aunty — to be continued"
+              >
+                <div class="photo-art art-five"></div>
+                <img src="photos/IMG_5.jpg" alt="A future memory waiting to happen" decoding="async" />
+                <figcaption>to be continued</figcaption>
+              </figure>
+            </article>
+          </div>
+
+          <section class="final-message" id="final-message" aria-labelledby="final-title">
+            <div class="final-sparkles" aria-hidden="true">✦&nbsp;&nbsp; · &nbsp;&nbsp;✦</div>
+            <h2 id="final-title">Those were such<br />good times.</h2>
+            <p>And somehow, my favorite memories are the ones that have you in them. <span aria-hidden="true">♥</span></p>
+            <span class="final-signature">— Rifad</span>
+            <p class="wish-note" id="wish-note" aria-live="polite"></p>
+            <div class="final-actions">
+              <button class="button button-primary" id="wish-button" type="button">
+                Send a wish <span aria-hidden="true">✦</span>
+              </button>
+              <div class="final-links">
+                <button class="text-action" id="revisit-letter-button" type="button">← Re-read letter</button>
+                <button class="text-action" id="replay-button" type="button">Replay surprise ↺</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-caption">
+      <div class="lightbox-backdrop" data-close-lightbox></div>
+      <div class="lightbox-dialog">
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close photo">×</button>
+        <figure class="lightbox-frame">
+          <img id="lightbox-image" src="" alt="" />
+          <figcaption>
+            <span class="lightbox-title" id="lightbox-title"></span>
+            <span class="lightbox-caption" id="lightbox-caption"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <button class="back-nav" id="back-button" type="button" aria-label="Go back to previous page">
+      <span aria-hidden="true">←</span><span>Back</span>
+    </button>
+
+    <audio id="background-music" autoplay loop preload="auto" playsinline>
+      <source src="Sia%20-%20Snowman.mp3" type="audio/mpeg" />
+    </audio>
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play Snowman by Sia">
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="music-note-icon" aria-hidden="true">♪</span>
+      <span class="music-label">Music</span>
+    </button>
+    <script src="script.js"></script>
+  </body>
+</html>
